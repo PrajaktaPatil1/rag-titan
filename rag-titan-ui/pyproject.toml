@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-titan-ui"
+version = "0.1.0"
+description = "One-package Streamlit frontend for rag-titan: chat, indexing, settings, traces, and stage evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "rag-titan",
+    "streamlit>=1.35",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+rag-titan-ui = "rag_titan_ui.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_titan_ui"]
